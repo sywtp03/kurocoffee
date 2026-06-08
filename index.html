@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KURO COFFEE — 매장 찾기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=ly7q29z6wf&submodules=geocoder"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ OUTER FRAME ░░ -->
+  <div class="frame">
+
+    <!-- corner decorations -->
+    <div class="layout-corner tr"></div>
+    <div class="layout-corner bl"></div>
+
+    <div class="layout">
+
+      <!-- LEFT PANEL -->
+      <aside class="panel">
+
+        <div class="brand">
+          <div class="brand-mark">K</div>
+          <div>
+            <p class="brand-name">KURO COFFEE</p>
+            <p class="brand-sub">매장 찾기</p>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-block">
+          <div class="search-wrap">
+            <input type="text" id="searchInput" class="search-input" placeholder="주소 또는 장소명 검색" />
+            <button id="searchBtn" class="search-btn" title="검색">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </button>
+          </div>
+          <div class="radius-row">
+            <span class="radius-label">반경</span>
+            <div class="radius-options">
+              <button class="radius-btn active" data-radius="500">500m</button>
+              <button class="radius-btn" data-radius="1000">1km</button>
+              <button class="radius-btn" data-radius="2000">2km</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map type toggle -->
+        <div class="maptype-row">
+          <span class="maptype-label">지도 유형</span>
+          <div class="toggle-wrap">
+            <button id="typeNormal" class="toggle-btn active">일반</button>
+            <button id="typeSatellite" class="toggle-btn">위성</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Store list -->
+        <div class="store-header">
+          <span class="store-count" id="storeCount">5</span>
+          <span class="store-count-label">개 매장</span>
+        </div>
+
+        <ul class="store-list" id="storeList"></ul>
+
+      </aside>
+
+      <!-- RIGHT MAP -->
+      <main class="map-wrap">
+        <div id="map"></div>
+        <div class="map-credit">NAVER Maps API</div>
+      </main>
+
+    </div><!-- /.layout -->
+
+  </div><!-- /.frame -->
+
+  <script src="app.js"></script>
+</body>
+</html>
